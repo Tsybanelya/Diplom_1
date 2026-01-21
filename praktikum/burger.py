@@ -29,7 +29,10 @@ class Burger:
         self.ingredients.insert(new_index, self.ingredients.pop(index))
 
     def get_price(self) -> float:
-        price = self.bun.get_price() * 2
+        price = 0.0
+
+        if self.bun is not None:
+            price += self.bun.get_price() * 2
 
         for ingredient in self.ingredients:
             price += ingredient.get_price()
